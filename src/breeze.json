@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Description": "Breeze with the application menu in the title bar",
+        "EnabledByDefault": true,
+        "Name": "Breeze LIM"
+    },
+    "org.kde.kdecoration3": {
+        "blur": false,
+        "recommendedBorderSize": "None",
+        "styles": [
+            "shadow",
+            "titled"
+        ]
+    }
+}
