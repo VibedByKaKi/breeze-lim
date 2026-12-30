@@ -24,7 +24,7 @@ jobs:
       - name: Install build dependencies
         run: |
           DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            build-essential ca-certificates cmake dpkg-dev file git \
+            build-essential ca-certificates cmake dpkg-dev file gettext git \
             kf6-extra-cmake-modules qt6-base-dev libkdecorations3-dev \
             kf6-kcolorscheme-dev kf6-kconfig-dev kf6-kcoreaddons-dev \
             kf6-kguiaddons-dev kf6-ki18n-dev kf6-kiconthemes-dev
