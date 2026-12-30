@@ -16,11 +16,11 @@ jobs:
         run: |
           cp .github/neon.asc /etc/apt/trusted.gpg.d/neon.asc
           # The mirror covers for outages of the official archive; both are signed by the same key.
-          printf 'deb %s noble main\n' \
-            http://archive.neon.kde.org/user \
-            http://mirrors.tuna.tsinghua.edu.cn/kde-neon/user \
-            > /etc/apt/sources.list.d/neon.list
-          apt-get update
+          # apt fails when any source is down, so only one is listed at a time.
+          for url in http://archive.neon.kde.org/user http://mirrors.tuna.tsinghua.edu.cn/kde-neon/user; do
+            echo "deb $url noble main" > /etc/apt/sources.list.d/neon.list
+            apt-get update -o APT::Update::Error-Mode=any && break
+          done
       - name: Install build dependencies
         run: |
           DEBIAN_FRONTEND=noninteractive apt-get install -y \
