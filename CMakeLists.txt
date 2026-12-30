@@ -5,7 +5,7 @@ set(BREEZE_VERSION "6.8.4" CACHE STRING "Breeze version being extended")
 set(PACKAGE_REVISION "0" CACHE STRING "Package revision")
 project(breeze-lim VERSION ${BREEZE_VERSION} LANGUAGES CXX)
 
-find_package(ECM REQUIRED NO_MODULE)
+find_package(ECM 6.0 REQUIRED NO_MODULE)
 list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 include(KDEInstallDirs6)
 include(ECMQtDeclareLoggingCategory)
