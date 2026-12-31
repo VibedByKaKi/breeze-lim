@@ -8,6 +8,9 @@ KDE Plasma 6's Breeze window decoration with a locally integrated menu: each win
 
 [![Get it on GitHub](https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png)](https://github.com/VibedByKaKi/breeze-lim/releases)
 
+| ![](./screenshot_1.webp) | ![](./screenshot_2.webp)
+| --- | ---
+
 ## What this app does
 
 - **Puts the application menu in the title bar.** Menus open on click, and the other titles then open on hover or with the arrow keys.
