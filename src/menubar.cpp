@@ -299,6 +299,9 @@ void MenuBar::open(MenuButton *button)
                 m_overflowMenu->addAction(hidden->action());
             }
         }
+        // Breeze sizes submenu entries too narrow, running the longest into its arrow.
+        m_overflowMenu->ensurePolished();
+        m_overflowMenu->setMinimumWidth(m_overflowMenu->sizeHint().width() + 12);
         menu = m_overflowMenu;
     } else if (QAction *action = button->action()) {
         menu = action->menu();
