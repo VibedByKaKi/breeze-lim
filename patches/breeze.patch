@@ -15,7 +15,7 @@ index 83971c9..69c9b0f 100644
              QObject::connect(c, &KDecoration3::DecoratedWindow::iconChanged, b, [b]() {
                  b->update();
 diff --git a/kdecoration/breezedecoration.cpp b/kdecoration/breezedecoration.cpp
-index 3afcb7a..de70283 100644
+index 3afcb7a..668efe7 100644
 --- a/kdecoration/breezedecoration.cpp
 +++ b/kdecoration/breezedecoration.cpp
 @@ -12,6 +12,7 @@
@@ -87,6 +87,32 @@ index 3afcb7a..de70283 100644
  
          switch (m_internalSettings->titleAlignment()) {
          case InternalSettings::AlignLeft:
+@@ -758,22 +777,9 @@ QPair<QRectF, Qt::Alignment> Decoration::captionRect() const
+ 
+         default:
+         case InternalSettings::AlignCenterFullWidth: {
+-            // full caption rect
+-            const QRectF fullRect = QRect(0, yOffset, size().width(), captionHeight());
+-            QRectF boundingRect(settings()->fontMetrics().boundingRect(window()->caption()));
+-
+-            // text bounding rect
+-            boundingRect.setTop(yOffset);
+-            boundingRect.setHeight(captionHeight());
+-            boundingRect.moveLeft((size().width() - boundingRect.width()) / 2);
+-
+-            if (boundingRect.left() < leftOffset) {
+-                return qMakePair(maxRect, Qt::AlignVCenter | Qt::AlignLeft);
+-            } else if (boundingRect.right() > size().width() - rightOffset) {
+-                return qMakePair(maxRect, Qt::AlignVCenter | Qt::AlignRight);
+-            } else {
+-                return qMakePair(fullRect, Qt::AlignCenter);
+-            }
++            // same margin on both sides: a caption too long for it is elided rather than moved off center
++            const qreal offset = std::max(leftOffset, rightOffset);
++            return qMakePair(QRectF(offset, yOffset, std::max(0.0, size().width() - 2 * offset), captionHeight()), Qt::AlignCenter);
+         }
+         }
+     }
 diff --git a/kdecoration/breezedecoration.h b/kdecoration/breezedecoration.h
 index b207424..20fcffe 100644
 --- a/kdecoration/breezedecoration.h

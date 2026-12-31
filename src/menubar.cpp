@@ -234,16 +234,16 @@ void MenuBar::layout()
     for (MenuButton *button : std::as_const(m_buttons)) {
         total += button->preferredWidth();
     }
-    // The caption comes first: titles that would squeeze it move to the overflow menu.
+    // The caption comes first, centered in the window: titles that would push it aside move to the overflow menu.
     const QString caption = m_decoration->window()->caption();
-    qreal available = m_area.width();
+    qreal limit = m_area.right();
     if (!caption.isEmpty()) {
         const QFontMetricsF metrics(m_decoration->settings()->font());
         // the extra pixels absorb snapping the caption to the pixel grid
-        available -= std::ceil(metrics.horizontalAdvance(caption)) + 2 + captionGap();
+        const qreal captionWidth = std::ceil(metrics.horizontalAdvance(caption)) + 2;
+        limit = std::min(limit, std::floor((m_decoration->size().width() - captionWidth) / 2) - captionGap());
     }
-    const bool overflowing = total > available;
-    qreal limit = m_area.left() + available;
+    const bool overflowing = m_area.left() + total > limit;
     if (overflowing && m_overflow) {
         limit -= m_overflow->preferredWidth();
     }
