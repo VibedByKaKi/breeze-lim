@@ -16,4 +16,32 @@ KDE Plasma 6's Breeze window decoration with a locally integrated menu: each win
 - **Puts the application menu in the title bar.** Menus open on click, and the other titles then open on hover or with the arrow keys.
 - **Keeps Breeze as it is.** It is built from Breeze's own sources and follows your existing Breeze settings.
 - **Handles narrow windows.** Titles that do not fit are grouped under a `»` button.
-- **Installs from a `.deb`.** Built for KDE neon (Ubuntu 24.04 base) with Plasma 6.8.4. After installing, choose "Breeze LIM" in System Settings, under Colors & Themes, Window Decorations. Window decorations use an unstable API, so a Plasma update may require a new build.
+- **Installs from a `.deb`.** Built from each change to `main` and published as a rolling prerelease.
+
+## Installation
+
+Requires KDE neon (Ubuntu 24.04 base) with Plasma 6.8.4. Window decorations use an unstable API, so a Plasma update may require a new build.
+
+1. Download the `.deb` from the [latest prerelease](https://github.com/VibedByKaKi/breeze-lim/releases/tag/latest).
+2. In the download folder, install it:
+   ```sh
+   sudo apt install ./breeze-lim_*_amd64.deb
+   ```
+3. Log out and back in.
+4. In System Settings, under Colors & Themes, Window Decorations, choose "Breeze LIM" and apply.
+
+### Panel widget (optional)
+
+The package also includes "Global Menu (maximized windows)", a variant of Plasma's Global Menu that only shows the menu for windows that are maximized or have no title bar. To use it, enter the panel's edit mode, remove "Global Menu" and add this widget instead.
+
+### Updating
+
+Repeat steps 1 to 3.
+
+### Uninstalling
+
+Choose another window decoration, replace the panel widget if you added it, then run:
+
+```sh
+sudo apt remove breeze-lim
+```
