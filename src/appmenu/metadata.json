@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde@privat.broulik.de",
+                "Name": "Kai Uwe Broulik"
+            }
+        ],
+        "BugReportUrl": "https://bugs.kde.org/enter_bug.cgi?product=plasmashell&component=Global%20Menu%20widget",
+        "Category": "Windows and Tasks",
+        "Description": "Global menu, hidden while the active window is unmaximized",
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "show-menu",
+        "License": "GPL-2.0+",
+        "Name": "Global Menu (maximized windows)",
+        "Website": "https://kde.org/plasma-desktop"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
