@@ -1,5 +1,7 @@
 [![github.com](https://shields.kaki87.net/badge/github.com-main-blue?style=flat&logo=github)](https://github.com/VibedByKaKi/breeze-lim) [![stars](https://shields.kaki87.net/github/stars/VibedByKaKi/breeze-lim)](https://github.com/VibedByKaKi/breeze-lim)
 
+[![git.kaki87.net](https://shields.kaki87.net/badge/git.kaki87.net-mirror-green?style=flat&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/breeze-lim) [![stars](https://shields.kaki87.net/gitea/stars/VibedByKaKi/breeze-lim?gitea_url=https%3A%2F%2Fgit.kaki87.net&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/breeze-lim)
+
 # VibedByKaKi/breeze-lim
 
 KDE Plasma 6's Breeze window decoration with a locally integrated menu: each window's menu is shown in its own title bar.
