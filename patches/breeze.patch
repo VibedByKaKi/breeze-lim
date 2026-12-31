@@ -74,7 +74,7 @@ index 3afcb7a..de70283 100644
                                            window()->scale());
 +        // keep the caption clear of the menu
 +        const qreal menuRight = m_menuBar->right();
-+        const qreal leftOffset = menuRight > 0 ? std::max(buttonsOffset, menuRight + Metrics::TitleBar_SideMargin * settings()->smallSpacing()) : buttonsOffset;
++        const qreal leftOffset = menuRight > 0 ? std::max(buttonsOffset, menuRight + m_menuBar->captionGap()) : buttonsOffset;
  
          const qreal rightOffset = KDecoration3::snapToPixelGrid(m_rightButtons->buttons().isEmpty() ? Metrics::TitleBar_SideMargin * settings()->smallSpacing()
                                                                                                      : size().width() - m_rightButtons->geometry().x()

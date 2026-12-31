@@ -31,6 +31,8 @@ public:
     // Right edge of the last visible button, or 0 when there is no menu.
     qreal right() const;
     void paint(QPainter *painter, const QRectF &repaintRegion);
+    // Space between the last button and the caption.
+    qreal captionGap() const;
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;

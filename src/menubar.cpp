@@ -16,6 +16,7 @@
 #include <QPainter>
 
 #include <algorithm>
+#include <cmath>
 
 namespace Breeze
 {
@@ -104,6 +105,7 @@ MenuBar::MenuBar(Decoration *decoration)
     const auto window = decoration->window();
     connect(window, &KDecoration3::DecoratedWindow::hasApplicationMenuChanged, this, &MenuBar::load);
     connect(window, &KDecoration3::DecoratedWindow::applicationMenuChanged, this, &MenuBar::load);
+    connect(window, &KDecoration3::DecoratedWindow::captionChanged, this, &MenuBar::layout);
     load();
 }
 
@@ -232,8 +234,16 @@ void MenuBar::layout()
     for (MenuButton *button : std::as_const(m_buttons)) {
         total += button->preferredWidth();
     }
-    const bool overflowing = total > m_area.width();
-    qreal limit = m_area.right();
+    // The caption comes first: titles that would squeeze it move to the overflow menu.
+    const QString caption = m_decoration->window()->caption();
+    qreal available = m_area.width();
+    if (!caption.isEmpty()) {
+        const QFontMetricsF metrics(m_decoration->settings()->font());
+        // the extra pixels absorb snapping the caption to the pixel grid
+        available -= std::ceil(metrics.horizontalAdvance(caption)) + 2 + captionGap();
+    }
+    const bool overflowing = total > available;
+    qreal limit = m_area.left() + available;
     if (overflowing && m_overflow) {
         limit -= m_overflow->preferredWidth();
     }
@@ -256,6 +266,11 @@ void MenuBar::layout()
         place(m_overflow, overflowing && x + m_overflow->preferredWidth() <= m_area.right());
     }
     m_decoration->update();
+}
+
+qreal MenuBar::captionGap() const
+{
+    return 8 * m_decoration->settings()->smallSpacing();
 }
 
 qreal MenuBar::right() const
