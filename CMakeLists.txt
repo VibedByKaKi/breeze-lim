@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-# BREEZE_SOURCE_DIR and DBUSMENU_SOURCE_DIR are prepared by scripts/build.sh.
+# BREEZE_SOURCE_DIR, DBUSMENU_SOURCE_DIR and APPMENU_SOURCE_DIR are prepared by scripts/build.sh.
 set(BREEZE_VERSION "6.8.4" CACHE STRING "Breeze version being extended")
 set(PACKAGE_REVISION "0" CACHE STRING "Package revision")
 project(breeze-lim VERSION ${BREEZE_VERSION} LANGUAGES CXX)
@@ -10,8 +10,10 @@ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 include(KDEInstallDirs6)
 include(ECMQtDeclareLoggingCategory)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DBus)
-find_package(KF6 REQUIRED COMPONENTS ColorScheme Config CoreAddons GuiAddons I18n IconThemes)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets DBus Qml Quick)
+find_package(KF6 REQUIRED COMPONENTS ColorScheme Config CoreAddons GuiAddons I18n IconThemes WindowSystem)
+find_package(Plasma REQUIRED)
+find_package(LibTaskManager REQUIRED)
 find_package(KDecoration3 REQUIRED)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -71,6 +73,10 @@ target_link_libraries(breeze-lim PRIVATE
     KDecoration3::KDecoration
 )
 install(TARGETS breeze-lim DESTINATION ${KDE_INSTALL_PLUGINDIR}/org.kde.kdecoration3)
+
+# the Global Menu widget, for windows that do not show their menu in a title bar
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+add_subdirectory(${APPMENU_SOURCE_DIR} appmenu)
 
 set(CPACK_GENERATOR DEB)
 set(CPACK_PACKAGE_NAME breeze-lim)
